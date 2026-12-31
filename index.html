@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Saleor Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8;--panel:#fff;--panel2:#eef2f5;--ink:#0b1b2b;--muted:#5b6b7a;--line:#d8e0e7;
+  --brand:#0e2a47;--accent:#00a3a1;--accent2:#ff6b35;--ok:#0a7d4f;--warn:#b25e00;--bad:#b3261e;--mock:#6d4fc2;
+  --code-bg:#0b1b2b;--code-ink:#c8e6e5;--shadow:0 8px 28px rgba(11,27,43,.10);--r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a141f;--panel:#12202f;--panel2:#182a3d;--ink:#e8f0f6;--muted:#9db2c4;--line:#26405a;--brand:#dcebf7;--shadow:0 8px 28px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:2.4rem;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 64px}
+.banner{background:var(--brand);color:#eaf4fb;padding:14px 0}
+@media (prefers-color-scheme:dark){.banner{background:#0e2a47}}
+.banner .wrap{padding-bottom:0}
+.banner b{color:#ffd166}
+.banner p{margin:4px 0;font-size:.92rem;line-height:1.55}
+.banner a{color:#7fe3e1}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:26px 0 8px}
+.hero h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:720px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:700}
+nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme:dark){nav.tabs button.on{color:#0b1b2b}}
+nav.tabs .spacer{flex:1}
+.cartbtn{background:var(--accent2)!important;color:#fff!important;border-color:var(--accent2)!important}
+section.view{display:none;padding-top:20px}
+section.view.on{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.toolbar input[type=search],.toolbar select,.field input,.field select,.field textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:2.4rem}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{height:132px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#fff;font-family:"JetBrains Mono",monospace}
+.thumb .sku{font-size:.75rem;opacity:.9}
+.thumb .cat{font-size:.72rem;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.05rem}
+.card .desc{color:var(--muted);font-size:.88rem;line-height:1.5;flex:1}
+.price{font-weight:900;font-size:1.15rem}
+.price s{color:var(--muted);font-weight:500;font-size:.9rem;margin-right:6px}
+.sale{color:var(--accent2);font-size:.8rem;font-weight:800}
+.stock{font-size:.82rem;color:var(--muted)}
+.stock.low{color:var(--warn);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:800}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.btn.dark{color:#0b1b2b}}
+.btn.danger{background:var(--bad)}
+.btn.small{padding:6px 11px;font-size:.86rem;min-height:2.1rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select.variant{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:2.4rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{margin:0 0 12px;font-size:1.2rem}
+.panel h3{margin:16px 0 8px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.8rem}
+.tablewrap{overflow-x:auto}
+@media(max-width:640px){.tablewrap{overflow-x:visible}table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:3px 0}}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.b-done{background:#d7f2e4;color:#065f3a}.b-sub{background:#dbeafe;color:#1e40af}.b-mock{background:#e9e2fb;color:#4c2f9e}.b-block{background:#fde2e0;color:#8c1d18}.b-warn{background:#fdeeda;color:#8a4b00}
+@media (prefers-color-scheme:dark){.b-done{background:#0c3a26;color:#7fe0b2}.b-sub{background:#173a63;color:#a9ccff}.b-mock{background:#35256b;color:#cdbffa}.b-block{background:#5a1d19;color:#ffb4ac}.b-warn{background:#57360a;color:#ffcf99}}
+.qty{display:inline-flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-weight:900}
+.totals td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.totals .grand td{font-weight:900;font-size:1.1rem;border-top:2px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:.85rem;font-weight:700;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.kpi .n{font-size:1.55rem;font-weight:900}
+.kpi .l{color:var(--muted);font-size:.84rem;font-weight:700}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.subtabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 13px;font-weight:700}
+.subtabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.55;max-height:520px}
+textarea.code{width:100%;background:var(--code-bg);color:var(--code-ink);border:0;border-radius:12px;padding:16px;font-family:"JetBrains Mono",monospace;font-size:.84rem;line-height:1.55;min-height:230px}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--brand);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.toast{color:#0b1b2b}}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.log{font-family:"JetBrains Mono",monospace;font-size:.8rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);max-width:560px;width:calc(100vw - 32px);padding:22px}
+dialog::backdrop{background:rgba(4,15,26,.55)}
+.switch{position:relative;width:48px;height:28px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;pointer-events:none}
+.switch i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked + i{background:var(--accent)}
+.switch input:checked + i:after{left:23px;background:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner"><div class="wrap">
+<p><b>誠實標示：</b>本站依 Saleor 原專案公開文件／README 規格重現核心流程，<b>不是原版軟體</b>，未安裝、未執行原版程式碼。商品與訂單為示範資料，操作只保留在本次開啟期間；mock／示範／子集／blocked 逐項標在「覆蓋清單」。</p>
+<p>原專案：<a href="https://github.com/saleor/saleor" target="_blank" rel="noopener">github.com/saleor/saleor</a>（約 23.7k 星，Python／Django，GraphQL-only headless 電商核心）・<a href="https://docs.saleor.io/quickstart/api" target="_blank" rel="noopener">官方 API Walkthrough</a></p>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>Saleor <span>Commerce</span> 重現站</h1>
+    <p>原版定位：GraphQL-only、headless、API-only 的可組合電商核心。沒有內建主題，前台、Dashboard、App 都是 API 的 client；Channel 決定幣別、價格、庫存、運送與稅。本站照這個模型做：前台購物 → Checkout → 訂單 → 後台出貨，全部真能操作。</p>
+  </div>
+  <div class="chips"><span class="chip">GraphQL only</span><span class="chip">Headless / API-only</span><span class="chip">Multichannel</span><span class="chip">Python · Django</span></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="store" class="on">商店前台</button>
+  <button data-view="checkout">結帳 Checkout</button>
+  <button data-view="admin">後台 Dashboard</button>
+  <button data-view="gql">GraphQL Playground</button>
+  <button data-view="coverage">覆蓋清單</button>
+  <span class="spacer"></span>
+  <button class="cartbtn" id="cartBtn">購物車（Checkout）· 0</button>
+</nav>
+
+<!-- ============ STOREFRONT ============ -->
+<section class="view on" id="view-store">
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜尋商品名稱／SKU（對應 products query 的 search）" aria-label="搜尋商品">
+    <select id="catFilter" aria-label="分類"><option value="">全部分類</option></select>
+    <select id="sortBy" aria-label="排序">
+      <option value="name">排序：名稱</option><option value="priceAsc">價格低→高</option><option value="priceDesc">價格高→低</option><option value="stock">庫存多→少</option>
+    </select>
+    <select id="channelSel" aria-label="Channel"></select>
+  </div>
+  <p class="muted small" id="channelNote"></p>
+  <div class="grid" id="productGrid"></div>
+  <div class="panel" style="margin-top:18px">
+    <h2>CMS 內容頁（Pages）<span class="badge b-sub">子集</span></h2>
+    <div id="cmsPages"></div>
+    <p class="muted small">原版 CMS 可管理商品與行銷內容；本站示範 Page 的前台呈現，編輯在後台「內容」分頁。</p>
+  </div>
+</section>
+
+<!-- ============ CHECKOUT ============ -->
+<section class="view" id="view-checkout">
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h2>Checkout 明細 <span class="badge b-done">已做</span></h2>
+        <p class="muted small">Saleor 沒有獨立的 Cart 物件：<b>Checkout 本身就是購物車</b>，由 <code>checkoutCreate</code> 建立、加明細、填地址、選運送、<code>checkoutComplete</code> 轉成訂單。Checkout ID：<code id="checkoutId">尚未建立（加入商品後產生）</code></p>
+        <div id="cartLines"></div>
+      </div>
+      <div class="panel">
+        <h2>促銷與折扣</h2>
+        <div class="row">
+          <input id="voucherInput" placeholder="優惠碼（試 SALEOR10 / WELCOME）" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:2.4rem">
+          <button class="btn ghost" id="applyVoucher">套用優惠碼</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <input id="giftInput" placeholder="禮品卡（試 GIFT-2026）" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:2.4rem">
+          <button class="btn ghost" id="applyGift">套用禮品卡</button>
+        </div>
+        <p class="small muted" id="promoNote"></p>
+      </div>
+      <div class="panel">
+        <h2>收件與運送</h2>
+        <div class="formgrid">
+          <div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" value="bb@example.com"></div>
+          <div class="field"><label for="coName">收件人</label><input id="coName" value="BB"></div>
+          <div class="field"><label for="coCity">城市</label><input id="coCity" value="新北市"></div>
+          <div class="field"><label for="coAddr">地址</label><input id="coAddr" value="樹林區示範路 1 號"></div>
+        </div>
+        <div class="field"><label for="shipSel">運送方式（Shipping Zone / Method）</label><select id="shipSel"></select></div>
+        <div class="field"><label for="paySel">付款方式（Payment orchestration）</label>
+          <select id="paySel"><option value="card">信用卡（mock gateway）</option><option value="transfer">銀行轉帳（mock）</option><option value="cod">貨到付款（mock）</option></select>
+        </div>
+        <p class="small muted">原版付款走可擴充的 payment API／多 gateway 編排；本站為 <span class="badge b-mock">mock</span>，不連真實金流、不扣款。</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>金額試算</h2>
+      <table class="totals"><tbody id="totalsBody"></tbody></table>
+      <button class="btn" id="completeBtn" style="width:100%;margin-top:14px">完成結帳 checkoutComplete → 建立訂單</button>
+      <p class="small muted">完成後：扣變體庫存、優惠碼計次、禮品卡扣額、產生訂單並送出 webhook 事件（見後台事件紀錄）。</p>
+      <div id="orderSuccess"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="view" id="view-admin">
+  <div class="kpis" id="kpis"></div>
+  <div class="panel">
+    <h2>近 7 日訂單金額（示範彙總）</h2>
+    <div id="chart"></div>
+  </div>
+  <div class="subtabs" id="adminTabs">
+    <button data-tab="products" class="on">商品</button>
+    <button data-tab="orders">訂單</button>
+    <button data-tab="customers">顧客</button>
+    <button data-tab="promos">促銷／優惠碼／禮品卡</button>
+    <button data-tab="channels">Channel／倉庫</button>
+    <button data-tab="cms">內容 CMS</button>
+    <button data-tab="apps">Apps／Webhooks</button>
+  </div>
+  <div id="adminBody"></div>
+</section>
+
+<!-- ============ GRAPHQL ============ -->
+<section class="view" id="view-gql">
+  <div class="panel">
+    <h2>GraphQL Playground <span class="badge b-sub">子集</span></h2>
+    <p class="muted small">原版所有操作都走單一 <code>/graphql/</code> endpoint（public API 給前台、admin API 給後台／App）。本站不連原版伺服器：按下 Execute 會用本站目前的真實狀態（商品、購物車、訂單）組出對應的 Relay 風格回應（edges／node／pageInfo、errors 欄位），改了前台資料再查會跟著變。</p>
+    <div class="row" id="gqlPresets" style="margin-bottom:12px"></div>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="gqlQuery">Query / Mutation</label><textarea class="code" id="gqlQuery" spellcheck="false"></textarea></div>
+        <div class="field"><label for="gqlVars">Variables（JSON，可改）</label><textarea class="code" id="gqlVars" style="min-height:110px" spellcheck="false"></textarea></div>
+        <button class="btn" id="gqlRun">▶ Execute</button>
+        <span class="muted small" id="gqlMeta"></span>
+      </div>
+      <div>
+        <div class="field"><label>Response</label><pre class="code" id="gqlOut">尚未執行。選一個範例查詢按 Execute。</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COVERAGE ============ -->
+<section class="view" id="view-coverage">
+  <div class="panel">
+    <h2>覆蓋清單（依原版 README／文件盤點）</h2>
+    <p class="muted small" id="coverageSummary"></p>
+    <div class="tablewrap"><table>
+      <thead><tr><th style="width:44px">#</th><th>原版功能</th><th style="width:110px">狀態</th><th>本站做到什麼／差在哪</th></tr></thead>
+      <tbody id="coverageBody"></tbody>
+    </table></div>
+    <p class="muted small">狀態定義：<span class="badge b-done">已做</span> 核心迴圈可操作；<span class="badge b-sub">子集</span> 做主要路徑、進階設定未全；<span class="badge b-mock">mock</span> 介面與流程示範、不連外部系統；<span class="badge b-block">blocked</span> 需要原版後端／帳號／金流才能真做。</p>
+  </div>
+</section>
+</div>
+
+<dialog id="productDialog"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- 示範資料（依 Saleor 資料模型：Product/Variant/Channel/Checkout/Order/Promotion/Voucher） ---------- */
+var channels=[
+ {slug:"taiwan",name:"台灣 Taiwan",currency:"TWD",symbol:"NT$",rate:1},
+ {slug:"us",name:"United States",currency:"USD",symbol:"$",rate:0.031},
+ {slug:"eu",name:"Europe",currency:"EUR",symbol:"€",rate:0.029}
+];
+var warehouses=[{name:"新北倉（主倉）",slug:"new-taipei"},{name:"台中倉",slug:"taichung"},{name:"海外倉 EU",slug:"eu-1"}];
+var products=[
+ {id:"UHJvZHVjdDox",name:"Saleor 示範 T-Shirt",slug:"saleor-tee",cat:"服飾",type:"Apparel",desc:"ProductType=Apparel，屬性：材質、版型。變體以尺寸區分，各自有 SKU、價格與庫存。",attrs:"材質：棉 100%｜版型：Regular",price:890,compareAt:1290,hue:174,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6MTE=",name:"S",sku:"TEE-S",delta:0,stock:24},{id:"UHJvZHVjdFZhcmlhbnQ6MTI=",name:"M",sku:"TEE-M",delta:0,stock:38},{id:"UHJvZHVjdFZhcmlhbnQ6MTM=",name:"L",sku:"TEE-L",delta:40,stock:6}]},
+ {id:"UHJvZHVjdDoy",name:"GraphQL 開發者連帽外套",slug:"graphql-hoodie",cat:"服飾",type:"Apparel",desc:"Catalogue promotion 示範對象：服飾類促銷開啟時，目錄價直接折扣（原版為背景任務非同步重算）。",attrs:"材質：刷毛棉｜版型：Oversized",price:1890,compareAt:0,hue:222,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6MjE=",name:"M",sku:"HOOD-M",delta:0,stock:15},{id:"UHJvZHVjdFZhcmlhbnQ6MjI=",name:"L",sku:"HOOD-L",delta:100,stock:9}]},
+ {id:"UHJvZHVjdDoz",name:"Headless 電商實戰手冊",slug:"headless-book",cat:"出版",type:"Book",desc:"CMS／出版類商品：屬性含作者、頁數、ISBN，示範富內容模型管理大型複雜目錄。",attrs:"作者：示範編輯部｜頁數：420",price:1280,compareAt:1580,hue:28,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6MzE=",name:"平裝",sku:"BOOK-PB",delta:0,stock:52},{id:"UHJvZHVjdFZhcmlhbnQ6MzI=",name:"精裝",sku:"BOOK-HB",delta:320,stock:12}]},
+ {id:"UHJvZHVjdDo0",name:"API 優先架構電子書",slug:"api-first-ebook",cat:"出版",type:"Digital",desc:"數位商品：ProductType 設定不需運送（shipping not required），結帳仍走同一 Checkout 流程。",attrs:"格式：PDF + EPUB",price:590,compareAt:0,hue:262,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6NDE=",name:"電子版",sku:"EBOOK-01",delta:0,stock:999}]},
+ {id:"UHJvZHVjdDo1",name:"多通路營運諮詢（1 小時）",slug:"consulting",cat:"服務",type:"Service",desc:"服務型商品：示範 Saleor 不只賣實體貨，Channel 可對應品牌／市場／商業模式。",attrs:"形式：線上會議",price:3500,compareAt:0,hue:150,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6NTE=",name:"標準",sku:"SVC-60",delta:0,stock:8}]},
+ {id:"UHJvZHVjdDo2",name:"陶瓷馬克杯（Channel 定價示範）",slug:"mug",cat:"生活",type:"Merch",desc:"切換上方 Channel 看幣別與價格跟著變：原版每個 Channel 有自己的變體價格、幣別與可見性。",attrs:"容量：350ml",price:450,compareAt:590,hue:12,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6NjE=",name:"白",sku:"MUG-W",delta:0,stock:64},{id:"UHJvZHVjdFZhcmlhbnQ6NjI=",name:"黑",sku:"MUG-B",delta:30,stock:3}]},
+ {id:"UHJvZHVjdDo3",name:"帆布托特包",slug:"tote",cat:"生活",type:"Merch",desc:"多倉庫存示範：庫存分散在新北倉與台中倉，後台 Channel／倉庫分頁看得到分配。",attrs:"材質：12oz 帆布",price:690,compareAt:0,hue:96,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6NzE=",name:"米白",sku:"TOTE-01",delta:0,stock:41}]},
+ {id:"UHJvZHVjdDo4",name:"限量貼紙包（低庫存示範）",slug:"stickers",cat:"生活",type:"Merch",desc:"庫存低於 5 顯示警示；賣完變體不可加入 Checkout，對應原版庫存保留與超賣防護概念。",attrs:"內容：12 張",price:190,compareAt:250,hue:330,published:true,
+  variants:[{id:"UHJvZHVjdFZhcmlhbnQ6ODE=",name:"綜合",sku:"STK-01",delta:0,stock:4}]}
+];
+var promotions=[
+ {id:"promo-1",name:"服飾季末 8 折",type:"CATALOGUE",value:20,target:"服飾",active:true,desc:"目錄促銷：直接折變體目錄價"},
+ {id:"promo-2",name:"滿 NT$2,000 免運",type:"ORDER",value:2000,target:"全站",active:true,desc:"訂單促銷：結帳時同步套用"},
+ {id:"promo-3",name:"出版品 9 折（未啟用）",type:"CATALOGUE",value:10,target:"出版",active:false,desc:"在後台啟用後前台價格即變"}
+];
+var vouchers=[
+ {code:"SALEOR10",kind:"percent",value:10,used:3,limit:100,active:true},
+ {code:"WELCOME",kind:"fixed",value:200,used:1,limit:50,active:true}
+];
+var giftCards=[{code:"GIFT-2026",balance:500,active:true},{code:"GIFT-VIP",balance:2000,active:true}];
+var customers=[
+ {id:"VXNlcjox",name:"BB",email:"bb@example.com",note:"偏好：繁中、台灣 Channel"},
+ {id:"VXNlcjoy",name:"示範顧客 A",email:"a@example.com",note:"訂閱電子報"},
+ {id:"VXNlcjoz",name:"示範顧客 B",email:"b@example.com",note:"—"}
+];
+var orders=[
+ {id:"T3JkZXI6MTAx",number:"101",email:"a@example.com",status:"FULFILLED",payment:"PAID",channel:"taiwan",total:1780,items:"Saleor 示範 T-Shirt ×2",date:"2026-12-28"},
+ {id:"T3JkZXI6MTAy",number:"102",email:"b@example.com",status:"UNFULFILLED",payment:"PAID",channel:"taiwan",total:1280,items:"Headless 電商實戰手冊 ×1",date:"2026-12-30"},
+ {id:"T3JkZXI6MTAz",number:"103",email:"bb@example.com",status:"UNCONFIRMED",payment:"NOT_CHARGED",channel:"us",total:590,items:"API 優先架構電子書 ×1（草稿訂單示範）",date:"2026-12-31"}
+];
+var pages=[
+ {slug:"about",title:"關於這間示範店",body:"這是依 Saleor 文件重現的示範店面。原版是 headless：前台可以是任何技術棧，本頁就是一個 API client 的示範。"},
+ {slug:"shipping",title:"運送與退貨",body:"台灣 Channel：標準宅配、快速宅配、超商取貨。退貨走 orderFulfillmentReturnProducts 流程（本站後台訂單可示範退款狀態）。"}
+];
+var apps=[
+ {name:"Stripe Payments App",desc:"付款 App（webhook + transaction API）",installed:true},
+ {name:"Tax App（稅務計算）",desc:"同步 webhook 計算稅額",installed:false},
+ {name:"Search App",desc:"商品搜尋索引同步",installed:false}
+];
+var shippingMethods=[
+ {id:"ship-std",name:"標準宅配（2–3 天）",price:120},
+ {id:"ship-exp",name:"快速宅配（隔日）",price:250},
+ {id:"ship-pickup",name:"超商取貨",price:60}
+];
+var state={channel:"taiwan",cart:[],checkoutId:null,voucher:null,gift:null,adminTab:"products",events:[],orderSeq:104};
+function logEvent(type,payload){state.events.unshift({t:new Date().toLocaleTimeString("zh-TW"),type:type,payload:payload});}
+logEvent("APP_INSTALLED","Stripe Payments App（示範紀錄）");
+
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ch(){return channels.find(function(c){return c.slug===state.channel})}
+function money(twd){var c=ch(),v=twd*c.rate;return c.symbol+(c.currency==="TWD"?Math.round(v).toLocaleString():v.toFixed(2))+" "+c.currency}
+function findVariant(vid){for(var i=0;i<products.length;i++){for(var j=0;j<products[i].variants.length;j++){if(products[i].variants[j].id===vid)return{p:products[i],v:products[i].variants[j]}}}return null}
+function catalogueDiscount(p){var d=0;promotions.forEach(function(pr){if(pr.active&&pr.type==="CATALOGUE"&&pr.target===p.cat)d=Math.max(d,pr.value)});return d}
+function unitPrice(p,v){var base=p.price+v.delta;var d=catalogueDiscount(p);return Math.round(base*(100-d)/100)}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---------- views ---------- */
+document.querySelectorAll("#tabs button[data-view]").forEach(function(b){
+ b.addEventListener("click",function(){showView(b.dataset.view)});
+});
+function showView(name){
+ document.querySelectorAll("#tabs button[data-view]").forEach(function(b){b.classList.toggle("on",b.dataset.view===name)});
+ document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("on",s.id==="view-"+name)});
+ if(name==="admin")renderAdmin();
+ if(name==="checkout")renderCheckout();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#cartBtn").addEventListener("click",function(){showView("checkout")});
+
+/* ---------- storefront ---------- */
+var catSel=$("#catFilter");
+function refreshCats(){var cats=[];products.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+ catSel.innerHTML='<option value="">全部分類</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join("");}
+$("#channelSel").innerHTML=channels.map(function(c){return '<option value="'+c.slug+'">Channel：'+esc(c.name)+'（'+c.currency+'）</option>'}).join("");
+$("#channelSel").addEventListener("change",function(e){state.channel=e.target.value;renderStore();renderCheckout();toast("已切換 Channel："+ch().name+"，價格幣別跟著變")});
+["q","catFilter","sortBy"].forEach(function(id){$("#"+id).addEventListener("input",renderStore)});
+
+function renderStore(){
+ $("#channelNote").textContent="目前 Channel："+ch().name+"（"+ch().currency+"）— 原版每個 Channel 獨立控制幣別、變體價格、商品可見性、倉庫、運送區與稅。切換 Channel 看價格換算。";
+ var q=$("#q").value.trim().toLowerCase(),cat=catSel.value,sort=$("#sortBy").value;
+ var list=products.filter(function(p){return p.published&&(!cat||p.cat===cat)&&(!q||p.name.toLowerCase().indexOf(q)>=0||p.variants.some(function(v){return v.sku.toLowerCase().indexOf(q)>=0}))});
+ list=list.slice().sort(function(a,b){
+   if(sort==="priceAsc")return a.price-b.price; if(sort==="priceDesc")return b.price-a.price;
+   if(sort==="stock")return stockOf(b)-stockOf(a); return a.name.localeCompare(b.name,"zh-Hant");});
+ $("#productGrid").innerHTML=list.length?list.map(function(p){
+   var d=catalogueDiscount(p),v0=p.variants[0],st=stockOf(p);
+   return '<article class="card"><div class="thumb" style="background:linear-gradient(135deg,hsl('+p.hue+',62%,38%),hsl('+((p.hue+50)%360)+',62%,24%))"><span class="sku">'+esc(v0.sku)+'</span><span class="cat">'+esc(p.cat)+' · '+esc(p.type)+'</span></div>'
+   +'<div class="body"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.desc)+'</div>'
+   +'<div class="price">'+(d?'<s>'+money(p.price+v0.delta)+'</s>':(p.compareAt?'<s>'+money(p.compareAt)+'</s>':""))+money(unitPrice(p,v0))+(d?' <span class="sale">目錄促銷 -'+d+'%</span>':"")+'</div>'
+   +'<div class="stock'+(st<=5?" low":"")+'">總庫存 '+st+'（'+p.variants.length+' 個變體）'+(st<=5?"・低庫存":"")+'</div>'
+   +'<div class="row"><select class="variant" id="var-'+p.slug+'" aria-label="選擇變體">'+p.variants.map(function(v){return '<option value="'+v.id+'"'+(v.stock<=0?" disabled":"")+'>'+esc(v.name)+'｜'+esc(v.sku)+'｜'+money(unitPrice(p,v))+'｜庫存 '+v.stock+'</option>'}).join("")+'</select></div>'
+   +'<div class="row"><button class="btn" data-add="'+p.slug+'" style="flex:1">加入 Checkout</button><button class="btn ghost" data-detail="'+p.slug+'">詳情</button></div>'
+   +'</div></article>';
+ }).join(""):'<p class="muted">沒有符合的商品（products query 回傳空 edges）。</p>';
+ document.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){
+   var vid=$("#var-"+b.dataset.add).value;addToCart(vid,1);})});
+ document.querySelectorAll("[data-detail]").forEach(function(b){b.addEventListener("click",function(){showDetail(b.dataset.detail)})});
+ $("#cmsPages").innerHTML=pages.map(function(pg){return '<h3>'+esc(pg.title)+' <span class="muted small">/'+esc(pg.slug)+'</span></h3><p class="small" style="line-height:1.7">'+esc(pg.body)+'</p>'}).join("");
+ updateCartBtn();
+}
+function stockOf(p){return p.variants.reduce(function(s,v){return s+v.stock},0)}
+function showDetail(slug){
+ var p=products.find(function(x){return x.slug===slug});if(!p)return;
+ var d=$("#productDialog");
+ d.innerHTML='<h2 style="margin-top:0">'+esc(p.name)+'</h2><p class="muted small">slug: '+esc(p.slug)+'｜ProductType: '+esc(p.type)+'｜Category: '+esc(p.cat)+'</p>'
+ +'<p style="line-height:1.7">'+esc(p.desc)+'</p><p class="small"><b>屬性 Attributes：</b>'+esc(p.attrs)+'</p>'
+ +'<div class="tablewrap"><table><thead><tr><th>變體</th><th>SKU</th><th>價格（'+ch().currency+'）</th><th>庫存</th></tr></thead><tbody>'
+ +p.variants.map(function(v){return '<tr><td>'+esc(v.name)+'</td><td>'+esc(v.sku)+'</td><td>'+money(unitPrice(p,v))+'</td><td>'+v.stock+'</td></tr>'}).join("")
+ +'</tbody></table></div><p class="muted small">GraphQL：<code>product(slug:"'+esc(p.slug)+'", channel:"'+state.channel+'")</code> 可在 Playground 執行。</p>'
+ +'<div class="row" style="margin-top:12px"><button class="btn" id="dlgAdd">加入第一個變體</button><button class="btn ghost" id="dlgClose">關閉</button></div>';
+ d.showModal();
+ $("#dlgClose").addEventListener("click",function(){d.close()});
+ $("#dlgAdd").addEventListener("click",function(){addToCart(p.variants[0].id,1);d.close()});
+}
+
+/* ---------- checkout ---------- */
+function addToCart(vid,qty){
+ var f=findVariant(vid);if(!f)return;
+ if(f.v.stock<=0){toast("此變體已售完，無法加入");return}
+ var line=state.cart.find(function(l){return l.vid===vid});
+ var cur=line?line.qty:0;
+ if(cur+qty>f.v.stock){toast("超過庫存（剩 "+f.v.stock+"）");return}
+ if(line)line.qty+=qty;else state.cart.push({vid:vid,qty:qty});
+ if(!state.checkoutId){state.checkoutId="Q2hlY2tvdXQ6"+Math.random().toString(36).slice(2,10);logEvent("CHECKOUT_CREATED",state.checkoutId)}
+ toast("已加入 Checkout："+f.p.name+"（"+f.v.name+"）");
+ updateCartBtn();renderCheckout();
+}
+function updateCartBtn(){var n=state.cart.reduce(function(s,l){return s+l.qty},0);$("#cartBtn").textContent="購物車（Checkout）· "+n}
+function totals(){
+ var subtotal=0,baseTotal=0;
+ state.cart.forEach(function(l){var f=findVariant(l.vid);subtotal+=unitPrice(f.p,f.v)*l.qty;baseTotal+=(f.p.price+f.v.delta)*l.qty});
+ var voucherDisc=0;
+ if(state.voucher){voucherDisc=state.voucher.kind==="percent"?Math.round(subtotal*state.voucher.value/100):Math.min(state.voucher.value,subtotal)}
+ var ship=shippingMethods.find(function(s){return s.id===$("#shipSel").value})||shippingMethods[0];
+ var freeShip=promotions.some(function(pr){return pr.active&&pr.type==="ORDER"&&subtotal-voucherDisc>=pr.value});
+ var shipping=state.cart.length?(freeShip?0:ship.price):0;
+ var giftUsed=state.gift?Math.min(state.gift.balance,Math.max(0,subtotal-voucherDisc+shipping)):0;
+ var total=Math.max(0,subtotal-voucherDisc+shipping-giftUsed);
+ var tax=Math.round((subtotal-voucherDisc)/1.05*0.05);
+ return{subtotal:subtotal,catalogueSaved:baseTotal-subtotal,voucherDisc:voucherDisc,shipping:shipping,freeShip:freeShip,giftUsed:giftUsed,total:total,tax:tax};
+}
+$("#shipSel").innerHTML=shippingMethods.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+money(s.price)+'</option>'}).join("");
+$("#shipSel").addEventListener("change",renderCheckout);
+function renderCheckout(){
+ $("#checkoutId").textContent=state.checkoutId||"尚未建立（加入商品後產生）";
+ if(!state.cart.length){
+   $("#cartLines").innerHTML='<p class="muted">Checkout 是空的。去前台加入商品，或在 GraphQL Playground 執行 checkoutCreate。</p>';
+ }else{
+   $("#cartLines").innerHTML='<div class="tablewrap"><table><thead><tr><th>商品／變體</th><th>單價</th><th>數量</th><th>小計</th><th></th></tr></thead><tbody>'
+   +state.cart.map(function(l,i){var f=findVariant(l.vid);return '<tr><td><b>'+esc(f.p.name)+'</b><br><span class="muted small">'+esc(f.v.name)+'｜'+esc(f.v.sku)+'</span></td><td>'+money(unitPrice(f.p,f.v))+'</td>'
+     +'<td><span class="qty"><button data-dec="'+i+'" aria-label="減少">−</button><b>'+l.qty+'</b><button data-inc="'+i+'" aria-label="增加">＋</button></span></td>'
+     +'<td>'+money(unitPrice(f.p,f.v)*l.qty)+'</td><td><button class="btn ghost small" data-del="'+i+'">移除</button></td></tr>'}).join("")
+   +'</tbody></table></div>';
+   document.querySelectorAll("[data-inc]").forEach(function(b){b.addEventListener("click",function(){var l=state.cart[+b.dataset.inc];addToCart(l.vid,1)})});
+   document.querySelectorAll("[data-dec]").forEach(function(b){b.addEventListener("click",function(){var l=state.cart[+b.dataset.dec];l.qty--;if(l.qty<=0)state.cart.splice(+b.dataset.dec,1);updateCartBtn();renderCheckout()})});
+   document.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){state.cart.splice(+b.dataset.del,1);updateCartBtn();renderCheckout()})});
+ }
+ var t=totals();
+ var rows='<tr><td>商品小計（目錄促銷後）</td><td>'+money(t.subtotal)+'</td></tr>';
+ if(t.catalogueSaved>0)rows+='<tr><td>目錄促銷已折</td><td>−'+money(t.catalogueSaved)+'</td></tr>';
+ if(state.voucher)rows+='<tr><td>優惠碼 '+esc(state.voucher.code)+'</td><td>−'+money(t.voucherDisc)+'</td></tr>';
+ rows+='<tr><td>運費'+(t.freeShip?'（訂單促銷免運）':"")+'</td><td>'+(t.shipping?money(t.shipping):"免運")+'</td></tr>';
+ if(state.gift)rows+='<tr><td>禮品卡 '+esc(state.gift.code)+'（餘額 '+money(state.gift.balance)+'）</td><td>−'+money(t.giftUsed)+'</td></tr>';
+ rows+='<tr><td class="muted">內含稅額（5% 營業稅估算）</td><td class="muted">'+money(t.tax)+'</td></tr>';
+ rows+='<tr class="grand"><td>應付總額</td><td>'+money(t.total)+'</td></tr>';
+ $("#totalsBody").innerHTML=rows;
+ var notes=[];
+ promotions.filter(function(p){return p.active}).forEach(function(p){notes.push("啟用中促銷："+p.name+"（"+p.type+"）")});
+ $("#promoNote").textContent=notes.join("；")+"。可用優惠碼 SALEOR10（9 折）、WELCOME（折 NT$200）；禮品卡 GIFT-2026（餘額 NT$500）。";
+ updateCartBtn();
+}
+$("#applyVoucher").addEventListener("click",function(){
+ var code=$("#voucherInput").value.trim().toUpperCase();
+ var v=vouchers.find(function(x){return x.code===code&&x.active});
+ if(!v){toast("優惠碼無效或未啟用（errors: VOUCHER_NOT_FOUND）");return}
+ if(v.used>=v.limit){toast("優惠碼已達使用上限");return}
+ state.voucher=v;toast("已套用優惠碼 "+code);renderCheckout();
+});
+$("#applyGift").addEventListener("click",function(){
+ var code=$("#giftInput").value.trim().toUpperCase();
+ var g=giftCards.find(function(x){return x.code===code&&x.active});
+ if(!g||g.balance<=0){toast("禮品卡無效或餘額不足");return}
+ state.gift=g;toast("已套用禮品卡，餘額 "+money(g.balance));renderCheckout();
+});
+$("#completeBtn").addEventListener("click",function(){
+ if(!state.cart.length){toast("Checkout 是空的，先加入商品");return}
+ var email=$("#coEmail").value.trim(),name=$("#coName").value.trim(),addr=$("#coAddr").value.trim();
+ if(!email||email.indexOf("@")<0||!name||!addr){toast("請填 Email、收件人與地址（checkoutShippingAddressUpdate 驗證）");return}
+ var t=totals();
+ var items=state.cart.map(function(l){var f=findVariant(l.vid);f.v.stock-=l.qty;return f.p.name+"（"+f.v.name+"）×"+l.qty}).join("、");
+ if(state.voucher)state.voucher.used++;
+ if(state.gift)state.gift.balance-=t.giftUsed;
+ var num=String(state.orderSeq++);
+ var order={id:"T3JkZXI6"+num,number:num,email:email,status:"UNFULFILLED",payment:$("#paySel").value==="cod"?"NOT_CHARGED":"PAID",channel:state.channel,total:t.total,items:items,date:new Date().toISOString().slice(0,10)};
+ orders.unshift(order);
+ if(!customers.some(function(c){return c.email===email}))customers.push({id:"VXNlcjo"+customers.length+1,name:name,email:email,note:"結帳自動建立（示範）"});
+ logEvent("ORDER_CREATED","Order #"+num+" total="+money(t.total));
+ logEvent(order.payment==="PAID"?"TRANSACTION_CHARGED":"ORDER_UNPAID","Order #"+num+"（mock gateway）");
+ state.cart=[];state.voucher=null;state.gift=null;state.checkoutId=null;
+ $("#voucherInput").value="";$("#giftInput").value="";
+ $("#orderSuccess").innerHTML='<div class="panel" style="background:var(--panel2);margin-top:14px"><b>訂單建立成功</b><br>訂單編號 #'+num+'｜狀態 UNFULFILLED（待出貨）｜付款 '+order.payment+'<br><span class="small muted">'+esc(items)+'<br>總額 '+money(order.total)+'。去後台「訂單」可出貨／取消／退款。</span></div>';
+ toast("訂單 #"+num+" 建立成功");
+ renderStore();renderCheckout();
+});
+
+/* ---------- admin ---------- */
+document.querySelectorAll("#adminTabs button").forEach(function(b){b.addEventListener("click",function(){state.adminTab=b.dataset.tab;renderAdmin()})});
+function renderAdmin(){
+ document.querySelectorAll("#adminTabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===state.adminTab)});
+ var revenue=orders.filter(function(o){return o.status!=="CANCELED"}).reduce(function(s,o){return s+o.total},0);
+ var pending=orders.filter(function(o){return o.status==="UNFULFILLED"}).length;
+ $("#kpis").innerHTML=
+  '<div class="kpi"><div class="l">訂單總額（示範）</div><div class="n">'+money(revenue)+'</div></div>'
+ +'<div class="kpi"><div class="l">訂單數</div><div class="n">'+orders.length+'</div></div>'
+ +'<div class="kpi"><div class="l">待出貨 UNFULFILLED</div><div class="n">'+pending+'</div></div>'
+ +'<div class="kpi"><div class="l">上架商品</div><div class="n">'+products.filter(function(p){return p.published}).length+' / '+products.length+'</div></div>'
+ +'<div class="kpi"><div class="l">顧客</div><div class="n">'+customers.length+'</div></div>';
+ var days=["12/25","12/26","12/27","12/28","12/29","12/30","12/31"],vals=[3200,5100,2800,1780,6400,1280,Math.max(590,revenue-3060)];
+ var max=Math.max.apply(null,vals);
+ $("#chart").innerHTML='<svg viewBox="0 0 700 190" width="100%" role="img" aria-label="近七日訂單金額長條圖">'+vals.map(function(v,i){
+   var h=Math.round(v/max*130),x=30+i*96;
+   return '<rect x="'+x+'" y="'+(155-h)+'" width="56" height="'+h+'" rx="6" fill="'+(i===6?"#ff6b35":"#00a3a1")+'"></rect><text x="'+(x+28)+'" y="'+(148-h)+'" text-anchor="middle" font-size="12" fill="currentColor">'+v.toLocaleString()+'</text><text x="'+(x+28)+'" y="178" text-anchor="middle" font-size="12" fill="currentColor">'+days[i]+'</text>';
+ }).join("")+'</svg><p class="muted small">原版 Dashboard 本身是獨立 React 專案、透過 GraphQL 讀 Core；本站後台為子集重現，數字隨本站訂單即時變。</p>';
+ var body=$("#adminBody"),tab=state.adminTab;
+ if(tab==="products"){
+  body.innerHTML='<div class="panel"><h2>商品管理 <span class="badge b-sub">子集</span></h2>'
+  +'<div class="tablewrap"><table><thead><tr><th>商品</th><th>分類／類型</th><th>價格 NT$</th><th>庫存</th><th>上架</th><th>操作</th></tr></thead><tbody>'
+  +products.map(function(p,i){return '<tr><td><b>'+esc(p.name)+'</b><br><span class="muted small">'+esc(p.slug)+'｜'+p.variants.length+' 變體</span></td><td>'+esc(p.cat)+'／'+esc(p.type)+'</td>'
+    +'<td><input type="number" min="0" value="'+p.price+'" data-price="'+i+'" style="width:100px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px"></td>'
+    +'<td>'+stockOf(p)+'</td><td>'+(p.published?'<span class="badge b-done">已上架</span>':'<span class="badge b-warn">草稿</span>')+'</td>'
+    +'<td><div class="row"><button class="btn ghost small" data-pub="'+i+'">'+(p.published?"下架":"上架")+'</button><button class="btn ghost small" data-restock="'+i+'">補貨 +10</button><button class="btn danger small" data-delp="'+i+'">刪除</button></div></td></tr>'}).join("")
+  +'</tbody></table></div>'
+  +'<h3>新增商品（productCreate 示範）</h3><div class="formgrid">'
+  +'<div class="field"><label>名稱</label><input id="npName" placeholder="例如：新商品"></div>'
+  +'<div class="field"><label>分類</label><input id="npCat" placeholder="服飾／出版／生活／服務" value="生活"></div>'
+  +'<div class="field"><label>價格 NT$</label><input id="npPrice" type="number" value="990"></div>'
+  +'<div class="field"><label>庫存</label><input id="npStock" type="number" value="20"></div></div>'
+  +'<button class="btn" id="npAdd">建立商品</button> <span class="muted small">建立後前台立刻看得到、可加入 Checkout。</span></div>';
+  body.querySelectorAll("[data-price]").forEach(function(inp){inp.addEventListener("change",function(){products[+inp.dataset.price].price=Math.max(0,+inp.value||0);renderStore();toast("價格已更新（productVariantUpdate 示範）")})});
+  body.querySelectorAll("[data-pub]").forEach(function(b){b.addEventListener("click",function(){var p=products[+b.dataset.pub];p.published=!p.published;renderAdmin();renderStore()})});
+  body.querySelectorAll("[data-restock]").forEach(function(b){b.addEventListener("click",function(){products[+b.dataset.restock].variants[0].stock+=10;renderAdmin();renderStore();toast("已補貨")})});
+  body.querySelectorAll("[data-delp]").forEach(function(b){b.addEventListener("click",function(){var p=products.splice(+b.dataset.delp,1)[0];state.cart=state.cart.filter(function(l){return findVariant(l.vid)});refreshCats();renderAdmin();renderStore();toast("已刪除 "+p.name)})});
+  $("#npAdd").addEventListener("click",function(){
+    var name=$("#npName").value.trim();if(!name){toast("請填商品名稱");return}
+    var slug="product-"+Date.now().toString(36);
+    products.unshift({id:"UHJvZHVjdDo"+Date.now(),name:name,slug:slug,cat:$("#npCat").value.trim()||"生活",type:"Merch",desc:"後台新增的示範商品。",attrs:"—",price:Math.max(0,+$("#npPrice").value||0),compareAt:0,hue:Math.floor(Math.random()*360),published:true,
+      variants:[{id:"UHJvZHVjdFZhcmlhbnQ6"+Date.now(),name:"標準",sku:"SKU-"+Math.random().toString(36).slice(2,7).toUpperCase(),delta:0,stock:Math.max(0,+$("#npStock").value||0)}]});
+    refreshCats();renderAdmin();renderStore();toast("商品已建立並上架到前台");
+  });
+ }
+ if(tab==="orders"){
+  body.innerHTML='<div class="panel"><h2>訂單管理 <span class="badge b-sub">子集</span></h2><p class="muted small">原版訂單狀態：UNCONFIRMED（草稿）→ UNFULFILLED → PARTIALLY_FULFILLED → FULFILLED，另有 CANCELED、退貨與退款流程。</p>'
+  +'<div class="tablewrap"><table><thead><tr><th>訂單</th><th>顧客</th><th>內容</th><th>總額</th><th>狀態</th><th>付款</th><th>操作</th></tr></thead><tbody>'
+  +orders.map(function(o,i){return '<tr><td><b>#'+esc(o.number)+'</b><br><span class="muted small">'+esc(o.date)+'｜'+esc(o.channel)+'</span></td><td>'+esc(o.email)+'</td><td class="small">'+esc(o.items)+'</td><td>'+money(o.total)+'</td>'
+    +'<td><span class="badge '+(o.status==="FULFILLED"?"b-done":o.status==="CANCELED"?"b-block":"b-warn")+'">'+o.status+'</span></td><td>'+o.payment+'</td>'
+    +'<td><div class="row">'
+    +(o.status==="UNCONFIRMED"?'<button class="btn small" data-confirm="'+i+'">確認訂單</button>':"")
+    +(o.status==="UNFULFILLED"?'<button class="btn small" data-fulfill="'+i+'">出貨 Fulfill</button>':"")
+    +(o.status!=="CANCELED"&&o.status!=="FULFILLED"?'<button class="btn ghost small" data-cancel="'+i+'">取消</button>':"")
+    +(o.payment==="PAID"?'<button class="btn ghost small" data-refund="'+i+'">退款</button>':"")
+    +'</div></td></tr>'}).join("")
+  +'</tbody></table></div></div>';
+  function bind(attr,fn){body.querySelectorAll("["+attr+"]").forEach(function(b){b.addEventListener("click",function(){fn(orders[+b.getAttribute(attr)]);renderAdmin()})})}
+  bind("data-confirm",function(o){o.status="UNFULFILLED";logEvent("ORDER_CONFIRMED","#"+o.number);toast("訂單 #"+o.number+" 已確認")});
+  bind("data-fulfill",function(o){o.status="FULFILLED";logEvent("FULFILLMENT_CREATED","#"+o.number);toast("訂單 #"+o.number+" 已出貨")});
+  bind("data-cancel",function(o){o.status="CANCELED";logEvent("ORDER_CANCELLED","#"+o.number);toast("訂單 #"+o.number+" 已取消")});
+  bind("data-refund",function(o){o.payment="REFUNDED";logEvent("TRANSACTION_REFUND_REQUESTED","#"+o.number+"（mock）");toast("訂單 #"+o.number+" 退款已送出（mock gateway）")});
+ }
+ if(tab==="customers"){
+  body.innerHTML='<div class="panel"><h2>顧客 <span class="badge b-sub">子集</span></h2>'
+  +'<div class="tablewrap"><table><thead><tr><th>顧客</th><th>Email</th><th>訂單數</th><th>消費總額</th><th>備註／偏好</th></tr></thead><tbody>'
+  +customers.map(function(c){var mine=orders.filter(function(o){return o.email===c.email});return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.email)+'</td><td>'+mine.length+'</td><td>'+money(mine.reduce(function(s,o){return s+o.total},0))+'</td><td class="small">'+esc(c.note)+'</td></tr>'}).join("")
+  +'</tbody></table></div><p class="muted small">原版 Customers 含訂單歷史與偏好；本站結帳用新 Email 會自動建顧客。帳號註冊／登入／權限需原版後端，見覆蓋清單 blocked 項。</p></div>';
+ }
+ if(tab==="promos"){
+  body.innerHTML='<div class="panel"><h2>促銷引擎 Promotion Engine <span class="badge b-sub">子集</span></h2>'
+  +'<p class="muted small">兩種促銷：CATALOGUE 折目錄價（原版背景非同步重算）、ORDER 結帳時同步套用。開關即時影響前台價格與結帳試算。</p>'
+  +promotions.map(function(p,i){return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><div><b>'+esc(p.name)+'</b> <span class="badge b-sub">'+p.type+'</span><br><span class="muted small">'+esc(p.desc)+'｜對象：'+esc(p.target)+'</span></div>'
+    +'<label class="switch"><input type="checkbox" data-promo="'+i+'"'+(p.active?" checked":"")+' aria-label="啟用促銷"><i></i></label></div>'}).join("")
+  +'<h3>新增目錄促銷</h3><div class="formgrid"><div class="field"><label>名稱</label><input id="prName" placeholder="例如：生活用品 85 折"></div>'
+  +'<div class="field"><label>分類</label><input id="prCat" value="生活"></div>'
+  +'<div class="field"><label>折扣 %（15 = 85 折）</label><input id="prVal" type="number" value="15"></div></div>'
+  +'<button class="btn" id="prAdd">建立促銷</button></div>'
+  +'<div class="panel"><h2>優惠碼 Vouchers</h2><div class="tablewrap"><table><thead><tr><th>代碼</th><th>類型</th><th>已用／上限</th><th>啟用</th></tr></thead><tbody>'
+  +vouchers.map(function(v,i){return '<tr><td><code>'+esc(v.code)+'</code></td><td>'+(v.kind==="percent"?v.value+"% 折扣":"折 NT$"+v.value)+'</td><td>'+v.used+' / '+v.limit+'</td><td><label class="switch"><input type="checkbox" data-voucher="'+i+'"'+(v.active?" checked":"")+' aria-label="啟用優惠碼"><i></i></label></td></tr>'}).join("")
+  +'</tbody></table></div><div class="row" style="margin-top:12px"><input id="nvCode" placeholder="新優惠碼" style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:2.4rem"><input id="nvVal" type="number" value="15" style="width:110px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:2.4rem" aria-label="折扣百分比"><button class="btn ghost" id="nvAdd">新增 % 優惠碼</button></div></div>'
+  +'<div class="panel"><h2>禮品卡 Gift Cards</h2><div class="tablewrap"><table><thead><tr><th>卡號</th><th>餘額</th><th>狀態</th></tr></thead><tbody>'
+  +giftCards.map(function(g){return '<tr><td><code>'+esc(g.code)+'</code></td><td>'+money(g.balance)+'</td><td>'+(g.active&&g.balance>0?'<span class="badge b-done">可用</span>':'<span class="badge b-warn">已用完</span>')+'</td></tr>'}).join("")
+  +'</tbody></table></div></div>';
+  body.querySelectorAll("[data-promo]").forEach(function(c){c.addEventListener("change",function(){promotions[+c.dataset.promo].active=c.checked;renderStore();renderCheckout();toast("促銷已"+(c.checked?"啟用":"停用")+"，前台價格已更新")})});
+  body.querySelectorAll("[data-voucher]").forEach(function(c){c.addEventListener("change",function(){vouchers[+c.dataset.voucher].active=c.checked})});
+  $("#prAdd").addEventListener("click",function(){var n=$("#prName").value.trim();if(!n){toast("請填促銷名稱");return}
+    promotions.push({id:"promo-"+Date.now(),name:n,type:"CATALOGUE",value:Math.min(90,Math.max(1,+$("#prVal").value||0)),target:$("#prCat").value.trim()||"生活",active:true,desc:"後台新增目錄促銷"});
+    renderAdmin();renderStore();toast("促銷已建立並啟用")});
+  $("#nvAdd").addEventListener("click",function(){var code=$("#nvCode").value.trim().toUpperCase();if(!code){toast("請填優惠碼");return}
+    vouchers.push({code:code,kind:"percent",value:Math.min(90,Math.max(1,+$("#nvVal").value||0)),used:0,limit:100,active:true});renderAdmin();toast("優惠碼 "+code+" 已建立，結帳可用")});
+ }
+ if(tab==="channels"){
+  body.innerHTML='<div class="panel"><h2>Channels <span class="badge b-sub">子集</span></h2><p class="muted small">Channel = 市場／品牌／商業模式：單一幣別、自己的價格、可見性、倉庫、運送區與稅。</p>'
+  +'<div class="tablewrap"><table><thead><tr><th>Channel slug</th><th>名稱</th><th>幣別</th><th>匯率（對 TWD 示範）</th><th>目前</th></tr></thead><tbody>'
+  +channels.map(function(c){return '<tr><td><code>'+c.slug+'</code></td><td>'+esc(c.name)+'</td><td>'+c.currency+'</td><td>'+c.rate+'</td><td>'+(c.slug===state.channel?'<span class="badge b-done">使用中</span>':'<button class="btn ghost small" data-ch="'+c.slug+'">切換</button>')+'</td></tr>'}).join("")
+  +'</tbody></table></div></div>'
+  +'<div class="panel"><h2>倉庫 Warehouses（多倉庫存子集）</h2><div class="tablewrap"><table><thead><tr><th>倉庫</th><th>slug</th><th>估計庫存件數</th></tr></thead><tbody>'
+  +warehouses.map(function(w,i){var total=products.reduce(function(s,p){return s+stockOf(p)},0);var share=[0.6,0.3,0.1][i];
+    return '<tr><td>'+esc(w.name)+'</td><td><code>'+w.slug+'</code></td><td>'+Math.round(total*share)+'（示範分配）</td></tr>'}).join("")
+  +'</tbody></table></div><p class="muted small">原版庫存以 Stock 綁變體×倉庫，含預留與分配策略；本站以比例示範分配，扣庫存扣總量。</p></div>';
+  body.querySelectorAll("[data-ch]").forEach(function(b){b.addEventListener("click",function(){state.channel=b.dataset.ch;$("#channelSel").value=state.channel;renderAdmin();renderStore();renderCheckout()})});
+ }
+ if(tab==="cms"){
+  body.innerHTML='<div class="panel"><h2>內容管理 CMS <span class="badge b-sub">子集</span></h2>'
+  +pages.map(function(pg,i){return '<div class="field"><label>Page /'+esc(pg.slug)+' 標題</label><input id="cmsT'+i+'" value="'+esc(pg.title)+'"></div>'
+    +'<div class="field"><label>內容</label><textarea id="cmsB'+i+'" rows="3" style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px">'+esc(pg.body)+'</textarea></div>'
+    +'<button class="btn ghost small" data-cms="'+i+'" style="margin-bottom:18px">儲存並發布到前台</button>'}).join("")
+  +'<p class="muted small">原版 CMS 管理商品與行銷內容（Page、PageType、屬性）；本站示範 Page 編輯→前台呈現。</p></div>';
+  body.querySelectorAll("[data-cms]").forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.cms;pages[i].title=$("#cmsT"+i).value;pages[i].body=$("#cmsB"+i).value;renderStore();toast("內容已發布到前台")})});
+ }
+ if(tab==="apps"){
+  body.innerHTML='<div class="panel"><h2>Apps 與 Webhooks <span class="badge b-mock">mock</span></h2>'
+  +'<p class="muted small">原版擴充走 Apps、webhooks、metadata、attributes、subscription queries、Dashboard iframe。本站示範安裝開關與事件紀錄，不連外部服務。</p>'
+  +apps.map(function(a,i){return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0"><div><b>'+esc(a.name)+'</b><br><span class="muted small">'+esc(a.desc)+'</span></div>'
+    +'<label class="switch"><input type="checkbox" data-app="'+i+'"'+(a.installed?" checked":"")+' aria-label="安裝 App"><i></i></label></div>'}).join("")
+  +'<div class="row" style="margin-top:14px"><button class="btn ghost" id="hookTest">送出測試 Webhook（ORDER_CREATED）</button></div>'
+  +'<h3>事件紀錄（結帳／出貨會即時進來）</h3><div class="log">'+(state.events.length?state.events.map(function(e){return esc(e.t)+"  "+esc(e.type)+"  "+esc(e.payload)}).join("\n"):"（尚無事件）")+'</div></div>';
+  body.querySelectorAll("[data-app]").forEach(function(c){c.addEventListener("change",function(){var a=apps[+c.dataset.app];a.installed=c.checked;logEvent(c.checked?"APP_INSTALLED":"APP_DELETED",a.name+"（mock）");renderAdmin()})});
+  $("#hookTest").addEventListener("click",function(){logEvent("ORDER_CREATED","test webhook → https://example.com/webhook（mock，未真的送出）");renderAdmin();toast("測試 webhook 已記錄（mock）")});
+ }
+}
+
+/* ---------- GraphQL playground ---------- */
+var gqlPresets=[
+ {name:"products 清單",query:'query Products($channel: String!, $first: Int!) {\n  products(channel: $channel, first: $first, sortBy: {field: PRICE, direction: ASC}) {\n    totalCount\n    edges { node { id name slug category { name }\n      pricing { onSale priceRange { start { gross { amount currency } } } } } }\n    pageInfo { hasNextPage endCursor }\n  }\n}',vars:{channel:"taiwan",first:5}},
+ {name:"product 單品",query:'query Product($slug: String!, $channel: String!) {\n  product(slug: $slug, channel: $channel) {\n    id name description\n    variants { id name sku quantityAvailable pricing { price { gross { amount currency } } } }\n  }\n}',vars:{slug:"saleor-tee",channel:"taiwan"}},
+ {name:"checkoutCreate",query:'mutation CheckoutCreate($input: CheckoutCreateInput!) {\n  checkoutCreate(input: $input) {\n    checkout { id token totalPrice { gross { amount currency } }\n      lines { id quantity variant { name sku } } }\n    errors { field code message }\n  }\n}',vars:{input:{channel:"taiwan",email:"bb@example.com",lines:[{variantId:"UHJvZHVjdFZhcmlhbnQ6MTI=",quantity:1}]}}},
+ {name:"orders 訂單",query:'query Orders($first: Int!) {\n  orders(first: $first) {\n    totalCount\n    edges { node { id number status paymentStatus total { gross { amount currency } } userEmail } }\n  }\n}',vars:{first:10}},
+ {name:"promotions 促銷",query:'query Promotions($first: Int!) {\n  promotions(first: $first) {\n    edges { node { id name type } }\n  }\n}',vars:{first:10}},
+ {name:"channels 通路",query:'query Channels {\n  channels { id slug name currencyCode isActive }\n}',vars:{}}
+];
+$("#gqlPresets").innerHTML=gqlPresets.map(function(p,i){return '<button class="btn ghost small" data-preset="'+i+'">'+esc(p.name)+'</button>'}).join("");
+function loadPreset(i){$("#gqlQuery").value=gqlPresets[i].query;$("#gqlVars").value=JSON.stringify(gqlPresets[i].vars,null,2)}
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){loadPreset(+b.dataset.preset)})});
+loadPreset(0);
+function priceObj(twd,channelSlug){var c=channels.find(function(x){return x.slug===channelSlug})||ch();return{gross:{amount:+(twd*c.rate).toFixed(2),currency:c.currency}}}
+$("#gqlRun").addEventListener("click",function(){
+ var started=performance.now(),vars;
+ try{vars=JSON.parse($("#gqlVars").value||"{}")}catch(e){
+   $("#gqlOut").textContent=JSON.stringify({errors:[{message:"Variables 不是合法 JSON："+e.message}]},null,2);return}
+ var q=$("#gqlQuery").value,out=null;
+ if(/checkoutCreate/.test(q)){
+   var input=vars.input||{},lines=input.lines||[],errs=[],coLines=[],total=0;
+   lines.forEach(function(l){var f=findVariant(l.variantId);
+     if(!f){errs.push({field:"lines",code:"NOT_FOUND",message:"variantId 不存在："+l.variantId});return}
+     var qty=l.quantity||1;total+=unitPrice(f.p,f.v)*qty;
+     coLines.push({id:"Q2hlY2tvdXRMaW5l:"+f.v.sku,quantity:qty,variant:{name:f.v.name,sku:f.v.sku}});});
+   if(!errs.length){state.checkoutId="Q2hlY2tvdXQ6"+Math.random().toString(36).slice(2,10);
+     lines.forEach(function(l){var ex=state.cart.find(function(x){return x.vid===l.variantId});if(ex)ex.qty+=l.quantity||1;else state.cart.push({vid:l.variantId,qty:l.quantity||1})});
+     logEvent("CHECKOUT_CREATED",state.checkoutId+"（via GraphQL Playground）");updateCartBtn();renderCheckout();}
+   out={data:{checkoutCreate:{checkout:errs.length?null:{id:state.checkoutId,token:state.checkoutId,totalPrice:priceObj(total,input.channel),lines:coLines},errors:errs}}};
+ }else if(/\bproducts\s*\(/.test(q)){
+   var first=vars.first||10,chan=vars.channel||state.channel;
+   var sorted=products.filter(function(p){return p.published}).slice().sort(function(a,b){return a.price-b.price}).slice(0,first);
+   var edges=sorted.map(function(p){
+     var node={id:p.id,name:p.name,slug:p.slug,category:{name:p.cat},
+       pricing:{onSale:(catalogueDiscount(p)>0||p.compareAt>0),priceRange:{start:priceObj(unitPrice(p,p.variants[0]),chan)}}};
+     return {node:node};
+   });
+   out={data:{products:{totalCount:products.filter(function(p){return p.published}).length,edges:edges,
+     pageInfo:{hasNextPage:products.length>first,endCursor:"YXJyYXljb25uZWN0aW9uOjQ="}}}};
+ }else if(/\bproduct\s*\(/.test(q)){
+   var p=products.find(function(x){return x.slug===vars.slug});
+   if(p){
+     var vlist=p.variants.map(function(v){
+       return {id:v.id,name:v.name,sku:v.sku,quantityAvailable:v.stock,pricing:{price:priceObj(unitPrice(p,v),vars.channel)}};
+     });
+     out={data:{product:{id:p.id,name:p.name,description:p.desc,variants:vlist}}};
+   }else{
+     out={data:{product:null},errors:[{message:"找不到 slug="+vars.slug,extensions:{code:"NOT_FOUND"}}]};
+   }
+ }else if(/\borders\s*\(/.test(q)){
+   out={data:{orders:{totalCount:orders.length,edges:orders.slice(0,vars.first||10).map(function(o){
+     return{node:{id:o.id,number:o.number,status:o.status,paymentStatus:o.payment,total:priceObj(o.total,o.channel),userEmail:o.email}}})}}};
+ }else if(/\bpromotions\s*\(/.test(q)){
+   out={data:{promotions:{edges:promotions.map(function(p){return{node:{id:p.id,name:p.name,type:p.type}}})}}};
+ }else if(/\bchannels\b/.test(q)){
+   out={data:{channels:channels.map(function(c){return{id:"Q2hhbm5lbDo"+c.slug,slug:c.slug,name:c.name,currencyCode:c.currency,isActive:c.slug===state.channel}})}};
+ }else{
+   out={errors:[{message:"本站 Playground 子集支援 products / product / checkoutCreate / orders / promotions / channels。完整 schema 需原版 /graphql/ endpoint（blocked）。"}]};
+ }
+ $("#gqlOut").textContent=JSON.stringify(out,null,2);
+ $("#gqlMeta").textContent="執行完成（本站狀態即時組裝，"+Math.max(1,Math.round(performance.now()-started))+" ms）";
+});
+
+/* ---------- coverage ---------- */
+var coverage=[
+ ["GraphQL-only API（單一 /graphql/、public + admin）","done","Playground 真查本站狀態：products／product／checkoutCreate／orders／promotions／channels，Relay edges/pageInfo/errors 格式"],
+ ["Headless／API-only 前台","done","前台是 API client 示範：搜尋、分類、排序、變體、加入 Checkout"],
+ ["Multichannel（幣別／價格／可見性／倉庫／稅）","sub","3 個 Channel 切換幣別與價格；每 Channel 獨立價目表與稅區設定未全"],
+ ["商品管理（Product／Variant／Attribute／Category／ProductType）","sub","變體 SKU/庫存/價差、屬性顯示、後台新增/改價/上下架/補貨/刪除；屬性定義編輯器未做"],
+ ["CMS（Page／內容管理）","sub","Page 前台呈現＋後台編輯發布；PageType 與富文本編輯器未做"],
+ ["Checkout（購物車即 Checkout、地址、運送、完成轉訂單）","done","加明細、改數量、優惠碼/禮品卡、運送方式、稅額試算、checkoutComplete 建單扣庫存"],
+ ["訂單（草稿、確認、出貨 Fulfillment、取消）","sub","UNCONFIRMED→UNFULFILLED→FULFILLED、CANCELED 可操作；部分出貨與拆單未做"],
+ ["退貨與退款","sub","退款狀態可操作（mock gateway）；退貨明細流程未全"],
+ ["顧客（訂單歷史、偏好）","sub","顧客清單、消費彙總、結帳自動建顧客；註冊/登入/地址簿未做"],
+ ["促銷引擎（Catalogue／Order promotion）","sub","目錄折扣即時反映價格、訂單免運門檻、後台開關與新增；predicate 條件編輯器未做"],
+ ["優惠碼 Voucher／禮品卡 Gift Card","sub","套用、計次、餘額扣減、後台新增與啟停；批次產生/匯出未做"],
+ ["付款編排（multi-gateway、transaction API）","mock","信用卡/轉帳/貨到付款流程示範與事件紀錄；不連真實金流"],
+ ["多幣別／多語言／翻譯","sub","多幣別換算已做；介面繁中，商品翻譯（translations）未做"],
+ ["多倉庫存（Stock、預留、分配）","sub","倉庫清單與分配示範、變體庫存扣減；預留與分配策略未做"],
+ ["Dashboard 後台","sub","KPI、圖表、商品/訂單/顧客/促銷/Channel/CMS/Apps 分頁；原版為獨立 React 專案，完整設定頁未全"],
+ ["Apps／Webhooks／Metadata 擴充","mock","安裝開關、測試 webhook、事件紀錄；真 App 安裝與 iframe 擴充需原版後端"],
+ ["搜尋／篩選／排序／分頁","sub","關鍵字、分類、價格排序已做；GraphQL cursor 分頁以 pageInfo 示範"],
+ ["SEO 自由度（headless 自行處理）","sub","slug 呈現已做；meta/結構化資料管理未做"],
+ ["真實後端（Django＋PostgreSQL＋Celery、權限、認證）","block","需安裝原版 Core 才能真跑；本站依文件重現，不執行原版"],
+ ["真實付款 gateway／稅務 App／App 商店","block","需商家帳號與外部服務，本站以 mock 標明"],
+ ["Saleor Cloud／部署（Docker、saleor-platform）","block","本站不部署原版；文件連結在頁首"]
+];
+var badgeMap={done:["b-done","已做"],sub:["b-sub","子集"],mock:["b-mock","mock"],block:["b-block","blocked"]};
+$("#coverageBody").innerHTML=coverage.map(function(c,i){
+ return '<tr><td>'+(i+1)+'</td><td><b>'+esc(c[0])+'</b></td><td><span class="badge '+badgeMap[c[1]][0]+'">'+badgeMap[c[1]][1]+'</span></td><td class="small">'+esc(c[2])+'</td></tr>';
+}).join("");
+var counts={done:0,sub:0,mock:0,block:0};coverage.forEach(function(c){counts[c[1]]++});
+$("#coverageSummary").textContent="共 "+coverage.length+" 項：已做 "+counts.done+"、子集 "+counts.sub+"、mock "+counts.mock+"、blocked "+counts.block+"。核心迴圈（商品→Checkout→訂單→後台出貨）可完整操作。";
+
+/* ---------- init ---------- */
+refreshCats();renderStore();renderCheckout();
+</script>
+</body>
+</html>
